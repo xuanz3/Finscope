@@ -25,7 +25,7 @@ The bundled sample series are synthetic and explicitly labeled. New workspaces u
 
 ## Distribution
 
-GitHub Actions and scripts define macOS, Windows, Android and unsigned iOS build tasks. macOS DMG output is local and not notarized. iOS/iPadOS requires an Apple signing identity for installation on devices. Android release distribution requires production signing. Run platform QA on each target; frame-rate targets are 60/120 FPS, not measured claims.
+GitHub Actions and scripts define macOS, Windows, Android and unsigned iOS build tasks. macOS DMG output is local and not notarized. iOS/iPadOS requires an Apple signing identity for installation on devices. Android release distribution requires production signing. Run platform QA on each target; frame-rate targets are 60/120 FPS, not measured claims. Distinguish successful CI analysis/tests from signed installer builds and physical-device QA; none substitutes for the others.
 
 ## Verification status
 
