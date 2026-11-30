@@ -13,8 +13,8 @@ The website preview is interactive and uses sample data. It is not a set of scre
 ## Release workflow
 
 1. Review changes and run Flutter analysis, tests and platform smoke tests.
-2. Open a pull request against `main` and review CI before merging. The optional `PUBLISH_TO_GITHUB.command` helper was designed to import local source changes into a new branch. It does not force push or merge automatically.
-3. Select a new release-candidate tag that matches the application version. In GitHub Actions, dispatch the Platform Packages workflow on `main` with that tag. The existing `RELEASE_AFTER_MERGE.command` helper is specific to RC7; do not reuse it unchanged for a new tag.
+2. Open a pull request against `main` and review CI before merging.
+3. Select a new release-candidate tag that matches the application version. In GitHub Actions, dispatch the Platform Packages workflow on `main` with that tag.
 4. The workflow builds macOS, Windows and Android packages and checks unsigned iOS compilation. Successful jobs produce a draft prerelease containing three packages and SHA-256 checksums.
 5. Review the draft and test the packages before publication. The website discovers published release assets through the GitHub Releases API.
 
