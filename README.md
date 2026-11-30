@@ -1,12 +1,12 @@
 # Finscope
 
-A local-first Flutter workspace for financial research, chart analysis, portfolio tracking and historical trading simulation.
+A Flutter app for studying historical prices, tracking holdings and practising trades without a brokerage account.
 
 [Product website](https://finscope-6jv.pages.dev/) · [Preview releases](https://github.com/xuanz3/Finscope/releases) · [Architecture](docs/ARCHITECTURE.md) · [Release guide](docs/LAUNCH.md)
 
 Current preview: **v1.0.0-rc.7**. Maintainer: Xuanze Chen.
 
-## Features
+## What you can do
 
 - Markets: searchable instruments, watchlist, breadth, screener, heatmap and instrument details.
 - Charts: candlesticks, reference-rate lines, SMA, EMA, Bollinger bands, zoom, pan, crosshair and trend lines.
@@ -16,7 +16,7 @@ Current preview: **v1.0.0-rc.7**. Maintainer: Xuanze Chen.
 - Strategy Lab: configurable SMA long/flat backtests using the replay execution engine.
 - Local profiles, analytics, journal, dataset management, SQLite persistence and JSON backup/restore.
 
-Finscope does not connect to a brokerage or execute real trades. Google and phone account flows are local simulations, not remote authentication; local workspace data are shared between profiles and are not encrypted.
+Orders are simulated on the device. Google and phone sign-in screens do not contact an authentication service. Profiles share the same unencrypted local workspace.
 
 ## Download
 
@@ -54,7 +54,7 @@ OHLC CSV header: `date,open,high,low,close,aud_per_quote`.
 
 Source: [ECB Data Portal](https://data.ecb.europa.eu/help/api/data-examples). Historical event imagery is thematic; see [asset credits](docs/EDITORIAL_ASSETS.md). No live market feed or real order execution is included. Simulation results are not investment advice.
 
-## Verification
+## Tests and build status
 
 ```sh
 flutter pub get
@@ -62,7 +62,7 @@ flutter analyze --no-fatal-infos
 flutter test --coverage
 ```
 
-The [CI run on 30 November 2026](https://github.com/xuanz3/Finscope/actions/runs/46368002190) completed successfully. RC7 packages were published after successful platform CI. Physical-device acceptance, production signing, ECB runtime download validation and measured 60/120 FPS performance remain separate verification tasks. See [validation](docs/VALIDATION.md) and the [release checklist](docs/RELEASE_CHECKLIST.md).
+The [CI run on 30 November 2026](https://github.com/xuanz3/Finscope/actions/runs/46368002190) completed successfully. RC7 packages were published after successful platform CI. Still to check: installation on physical devices, production signing, ECB downloads at runtime and frame timing at 60/120 Hz. See [validation](docs/VALIDATION.md) and the [release checklist](docs/RELEASE_CHECKLIST.md).
 
 ## Website deployment
 

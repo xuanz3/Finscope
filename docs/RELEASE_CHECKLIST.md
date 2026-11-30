@@ -1,4 +1,6 @@
-# Release gates
+# Release checklist
+
+Use this checklist for the next release. The recorded RC7 build and CI results are listed in [validation](VALIDATION.md). Unchecked items are not claims of completed testing.
 
 - [ ] `flutter pub get` and `flutter analyze` pass without warnings.
 - [ ] `flutter test --coverage` passes, including replay, cash conservation, order execution, charts and SQLite restoration.

@@ -7,4 +7,6 @@
 - `test`: unit and widget tests.
 - `scripts`: native bootstrap, package generation and guarded Git publishing.
 
-Persistence uses a versioned SQLite key/value workspace snapshot and replay action log. Imports are immutable within a session. The app does not require cloud services; all stored data remains local unless the user explicitly exports or publishes source files. Future-bar access is prevented in replay UI and execution timing; the separate market browser can reveal the full imported series, so this is not a locked anti-cheat environment.
+SQLite stores a versioned key/value snapshot of the workspace and a log of replay actions. Imported data does not change during a session. The app requires no cloud service; data stays local unless explicitly exported or published.
+
+The replay view and execution engine do not expose future bars during a replay. The separate market browser can still show the full imported series, so the app is not intended for anti-cheat enforcement.
