@@ -29,7 +29,7 @@ if [[ -f .github/workflows/pages.yml ]]; then git rm -- .github/workflows/pages.
 commit_if_changed 'build: prepare platform installers and Cloudflare Pages deployment'
 if git diff --quiet main HEAD; then echo 'No new changes to publish.'; exit 0; fi
 git push -u origin "$branch"
-pr=$(gh pr create --repo "$repo" --base main --head "$branch" --title 'Finscope RC5 — product launch' --body 'Official brand resources, local account experience, product website and platform release tooling. Review CI and smoke-test installers before publication. All commits retain actual timestamps.')
+pr=$(gh pr create --repo "$repo" --base main --head "$branch" --title 'Finscope — application and release updates' --body 'Application, website and release tooling updates. Review the diff, CI and relevant platform checks before merging.')
 echo "Pull request: $pr"
 echo 'Review and merge after CI passes. Then run RELEASE_AFTER_MERGE.command and connect Cloudflare Pages.'
 open "$pr" || true

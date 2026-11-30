@@ -8,4 +8,4 @@
 - [ ] Confirm market data license, dependency licenses, brand assets, privacy disclosure and signing.
 - [ ] Review platform-specific file chooser and clipboard restore; large datasets may require file-based export enhancement.
 - [ ] Sign / notarize macOS, configure Windows code signing, Android release keys and iOS provisioning / TestFlight where applicable.
-- [ ] After acceptance, merge PRs, tag using current real date, attach verified packages to GitHub release.
+- [ ] After acceptance, merge the reviewed PR, create the corresponding version tag and attach verified packages to the GitHub release.

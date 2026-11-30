@@ -1,39 +1,44 @@
-# Finscope release candidate 5
+# Release and deployment guide
 
-Project owner: Xuanze Chen.
+## Local development
 
-## Local preview
+Run `bash SETUP_AND_RUN.command` on macOS to bootstrap platform runners, install icons, resolve dependencies, analyze, test, build the application and package a local DMG. To preview the independent product site, run:
 
-Run `SETUP_AND_RUN.command` on macOS. It generates platform shells, installs the official icons, resolves dependencies, analyzes, tests, builds a local DMG, and opens the application. The site is independent: open `site/index.html`, or run `python3 -m http.server 8080 --directory site` for a local server. The interactive preview uses labelled sample data and is not a screenshot of the native app.
+```sh
+python3 -m http.server 8080 --directory site
+```
 
-## Release sequence
+The interactive website preview uses sample data rather than native application screenshots.
 
-1. Smoke-test macOS and the mobile layouts locally. No release assets are claimed built until the build succeeds.
-2. Run `PUBLISH_TO_GITHUB.command`. It checks and tests the project, creates a new branch from current main, commits application, website and release tooling separately using genuine timestamps, pushes, then creates a PR. It does not force push or rewrite history. The earlier RC2 PR can be closed as superseded after reviewing the new PR.
-3. Review the new PR and merge after passing CI. Run `RELEASE_AFTER_MERGE.command`. It starts the package build. Website deployment is handled independently by Cloudflare Pages.
-4. The package workflow builds macOS, Windows, Android and checks iOS compilation. Only after all jobs succeed, it drafts a prerelease with three actual binary assets and SHA-256 checksums. Download and smoke-test each package before publishing. Do not publish if checks fail.
-5. Publish the draft from GitHub Releases. The website queries public releases and exposes only present assets. It does not fabricate download progress or generate placeholder binaries. The website is deployed through Cloudflare Pages; see the configuration below.
+## Release workflow
+
+1. Review changes and run Flutter analysis, tests and platform smoke tests.
+2. Open a pull request against `main` and review CI before merging. `PUBLISH_TO_GITHUB.command` is an optional guarded publishing helper; it copies source changes into a fresh feature branch and does not force push or merge automatically.
+3. Select a new release-candidate tag that matches the application version. In GitHub Actions, dispatch the Platform Packages workflow on `main` with that tag. `RELEASE_AFTER_MERGE.command` targets RC7 and must be updated for a subsequent release.
+4. The workflow builds macOS, Windows and Android packages and checks unsigned iOS compilation. Successful jobs produce a draft prerelease containing three packages and SHA-256 checksums.
+5. Review the draft and test the packages before publication. The website discovers published release assets through the GitHub Releases API.
+
+Current preview: [v1.0.0-rc.7](https://github.com/xuanz3/Finscope/releases/tag/v1.0.0-rc.7).
 
 ## Signing and platform limitations
 
-The CI workflow produces preview builds, not production-signed distribution. macOS notarization and Windows code signing require publisher credentials; Android needs a long-term production keystore before general distribution. Do not ask users to disable system security controls. iPhone/iPad require Apple signing and TestFlight/App Store distribution; an unsigned iOS compile check is not an installable IPA. No iOS download button is enabled. The first release should be identified as a preview and only released once verified.
+Preview macOS and Windows installers are not notarized or production code-signed. Android distribution requires production signing. iOS/iPadOS requires Apple signing and a distribution channel such as TestFlight or the App Store; an unsigned compile check is not an installable IPA. Do not disable platform security protections to install a preview.
 
-The application uses local demo authentication, not OAuth or real SMS verification. Market data is historical/reference/sample only; no real trading or investment advice. Image credits remain in EDITORIAL_ASSETS.md. Author-supplied mark and app icon are used, with opaque Apple mobile derivatives and transparent macOS/Windows derivatives where supported.
+Local profile flows do not provide real OAuth or SMS authentication. Market data is historical, reference or sample data, and the application does not execute real trades. Editorial asset credits are documented in [EDITORIAL_ASSETS.md](EDITORIAL_ASSETS.md).
 
-## Cloudflare Pages deployment
+## Cloudflare Pages
 
-Connect `xuanz3/Finscope` in Cloudflare Workers & Pages > Create application > Pages > Import an existing Git repository. Authorize access to the repository.
+Connect `xuanz3/Finscope` using Git integration.
 
 | Setting | Value |
-|---|---|
-| Project name | finscope (subject to availability) |
-| Production branch | main |
+| --- | --- |
+| Production branch | `main` |
 | Framework preset | None |
-| Root directory | repository root (leave blank) |
+| Root directory | Repository root |
 | Build command | `exit 0` |
 | Build output directory | `site` |
 | Environment variables | None required |
 
-Cloudflare assigns the production hostname after deployment. Future changes merged into main deploy automatically. No GitHub Pages configuration or Cloudflare API credentials are required in the repository.
+Hosted website: https://finscope-6jv.pages.dev/.
 
-The download dialog reads the public GitHub Releases API and downloads the actual published assets using their `browser_download_url`. The expected asset names are `Finscope-macOS.dmg`, `Finscope-Windows-Setup.exe`, and `Finscope-Android.apk`. If no public release is available, download buttons remain disabled. A draft release must first be reviewed and published. No installers are committed to Git or hosted on Cloudflare Pages.
+The download dialog links to published `browser_download_url` values. Expected assets are `Finscope-macOS.dmg`, `Finscope-Windows-Setup.exe` and `Finscope-Android.apk`. Unavailable assets remain disabled. Installers are distributed through GitHub Releases, not Cloudflare Pages.

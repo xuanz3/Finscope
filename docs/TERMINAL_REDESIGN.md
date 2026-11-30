@@ -16,4 +16,4 @@ Project owner: Xuanze Chen.
 
 ## Validation
 - Existing financial core preserved. Previous bootstrap indentation defect corrected.
-- Local shell and embedded Python syntax checked. Flutter compilation, widget tests, rendering and frame rates still require a Flutter host.
+- At RC3, shell and embedded Python syntax checks passed. Flutter compilation, widget tests, rendering and frame-rate measurements were outside that milestone’s verification. See [current validation](VALIDATION.md) for later results.

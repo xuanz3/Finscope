@@ -1,50 +1,69 @@
 # Finscope
 
-**Market intelligence & historical trading simulation**  
-Project owner: Xuanze Chen · Version 1.0.0-rc.5
+A local-first Flutter workspace for financial research, chart analysis, portfolio tracking and historical trading simulation.
 
-Finscope is a local-first Flutter financial research workspace. It does not connect to a brokerage or execute real trades.
+[Product website](https://finscope-6jv.pages.dev/) · [Preview releases](https://github.com/xuanz3/Finscope/releases) · [Architecture](docs/ARCHITECTURE.md) · [Release guide](docs/LAUNCH.md)
 
-## Run on macOS
+Current preview: **v1.0.0-rc.7**. Maintainer: Xuanze Chen.
 
-Extract this project into a new directory. With Flutter, Xcode and CocoaPods installed, double-click `SETUP_AND_RUN.command` (or execute `bash SETUP_AND_RUN.command` in Terminal). It generates platform runners, resolves dependencies, analyzes, runs the complete test suite, builds a release application, creates `dist/Finscope-macOS.dmg`, and launches the app. If a gate fails, it stops instead of distributing an unverified build. This archive does not contain precompiled binaries.
+## Features
 
-## Workspace
+- Markets: searchable instruments, watchlist, breadth, screener, heatmap and instrument details.
+- Charts: candlesticks, reference-rate lines, SMA, EMA, Bollinger bands, zoom, pan, crosshair and trend lines.
+- Replay: next-observation execution, OHLC market/limit/stop orders, spreads, commissions, slippage, margin, protective stops and saved sessions.
+- Portfolio: independent AUD transaction ledger, manually marked holdings and allocation.
+- Research: return rankings, correlations and a historical event archive.
+- Strategy Lab: configurable SMA long/flat backtests using the replay execution engine.
+- Local profiles, analytics, journal, dataset management, SQLite persistence and JSON backup/restore.
 
-- Overview and markets: price tape, searchable symbol browser, watchlist, market breadth, screener, heatmap, responsive chart and instrument details.
-- Charts: candlesticks, reference-rate line charts, SMA, EMA, Bollinger bands, zoom/pan, crosshair and two-point trend lines.
-- Replay: next-observation execution, market/limit/stop orders for OHLC data, spreads, commissions, slippage, margin, protective stops, fill log, saved session.
-- Portfolio: independent manually marked AUD transaction ledger, holdings and allocation.
-- Research: return ranking, correlation matrix, historical event archive.
-- Strategy Lab: configurable SMA long/flat backtest, equity curve and execution log, using the same simulation engine.
-- Analytics, journal, data manager, SQLite storage and JSON backup/restore.
+Finscope does not connect to a brokerage or execute real trades. Google and phone account flows are local simulations, not remote authentication; local workspace data are shared between profiles and are not encrypted.
 
-## Data integrity
+## Download
 
-The bundled sample series are synthetic and explicitly labeled. New workspaces use distinct deterministic sample series; previously saved sessions retain the original sample algorithm. In Data Manager, `Download ECB FX` retrieves official daily reference observations and derives currency crosses and AUD conversion rates. Source: [ECB Data Portal](https://data.ecb.europa.eu/help/api/data-examples). These are non-executable reference points, not daily OHLC quotes. Only market-order simulation is allowed for these datasets; a fill represents the following observation plus configured friction. For true OHLC, import authorized CSV files with the header `date,open,high,low,close,aud_per_quote`. No live feed, paywalled redistribution, or invented historical news is included.
+[RC7 preview packages](https://github.com/xuanz3/Finscope/releases/tag/v1.0.0-rc.7) include a macOS DMG, Windows installer, Android APK and SHA-256 checksums. These are preview builds, not production-signed distributions. iOS/iPadOS is a build target; no public installable iOS package is provided.
 
-## Distribution
+## Build from source (macOS)
 
-GitHub Actions and scripts define macOS, Windows, Android and unsigned iOS build tasks. macOS DMG output is local and not notarized. iOS/iPadOS requires an Apple signing identity for installation on devices. Android release distribution requires production signing. Run platform QA on each target; frame-rate targets are 60/120 FPS, not measured claims. Distinguish successful CI analysis/tests from signed installer builds and physical-device QA; none substitutes for the others.
+Install Flutter, Xcode and CocoaPods, then run:
 
-## Verification status
+```sh
+git clone https://github.com/xuanz3/Finscope.git
+cd Finscope
+bash SETUP_AND_RUN.command
+```
 
-This archive integrates the previous candidate and UI patches and adds new source and regression tests. Shell syntax, source delimiters and archive integrity were checked. Flutter SDK and platform toolchains are not available in the assembly environment, so Dart compilation, tests, ECB runtime download, visual review and device-specific package generation must run on the target machines/CI. This is a release candidate, not a certified production release. Live quotes, full news feeds, economic calendars, multi-window layouts, strategy optimization and advanced chart tools beyond those listed are not implemented.
+The script generates missing platform runners, resolves dependencies, runs analysis and tests, builds the macOS application, packages `dist/Finscope-macOS.dmg` and opens the application. See [release operations](docs/LAUNCH.md) for the other platform targets.
 
-## GitHub
+## Architecture
 
-`PUBLISH_TO_GITHUB.command` runs the quality gates before publishing a genuine feature branch to `xuanz3/Finscope`. It does not fabricate timestamps or automatically merge. Review the pull request and CI before merging. Keep user data and secrets outside the repository.
+| Directory | Responsibility |
+| --- | --- |
+| `lib/core/` | Financial models, data ingestion, replay, trading, portfolio and persistence |
+| `lib/features/` | Application state and responsive workspaces |
+| `lib/design_system/` | Theme and motion tokens |
+| `lib/widgets/` | Charts and reusable interface components |
+| `test/` | Unit and widget tests |
+| `scripts/` | Platform setup and packaging |
+| `site/` | Independent static product website |
 
-## Terminal redesign (RC4)
+## Market data and simulation
 
-The Owari-inspired workspace introduces a compact navigation rail and workspace tabs, a flat account summary, striped market tables, relative performance charts and diverging rankings computed from the loaded data. Page and chart transitions follow the reduced-motion system preference. This revision does not change the trading engine or database schema. It has not yet been compiled on a Flutter host.
+Bundled sample datasets are synthetic and labelled. Data Manager supports ECB daily reference exchange rates and authorised OHLC CSV imports. ECB observations are non-executable reference points rather than intraday OHLC quotes; only market-order simulation is available for those datasets. Fills use the next observation and configured execution friction.
 
-## Experience update
+OHLC CSV header: `date,open,high,low,close,aud_per_quote`.
 
-See [Experience RC4](docs/EXPERIENCE_RC4.md) and [Editorial assets](docs/EDITORIAL_ASSETS.md). Local account options are explicitly simulated, not OAuth or SMS. Existing workspace data is shared by local profiles.
+Source: [ECB Data Portal](https://data.ecb.europa.eu/help/api/data-examples). Historical event imagery is thematic; see [asset credits](docs/EDITORIAL_ASSETS.md). No live market feed or real order execution is included. Simulation results are not investment advice.
 
-## Launch guide
+## Verification
 
-See [release and website setup](docs/LAUNCH.md).
+```sh
+flutter pub get
+flutter analyze --no-fatal-infos
+flutter test --coverage
+```
 
-Website deployment: Cloudflare Pages (production branch `main`, static output directory `site`). Installer downloads are served by published GitHub Releases.
+The [CI run on 30 November 2026](https://github.com/xuanz3/Finscope/actions/runs/46368002190) completed successfully. RC7 packages were published after successful platform CI. Physical-device acceptance, production signing, ECB runtime download validation and measured 60/120 FPS performance remain separate verification tasks. See [validation](docs/VALIDATION.md) and the [release checklist](docs/RELEASE_CHECKLIST.md).
+
+## Website deployment
+
+Cloudflare Pages serves `site/` from `main`. Installer downloads link to the public GitHub Releases API. See [release and deployment configuration](docs/LAUNCH.md).
